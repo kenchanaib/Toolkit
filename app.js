@@ -75,7 +75,7 @@ const DRAMAS = [
             src: "videos/love-letter-1/1-open.mp4",
             poster: "videos/love-letter-1/1-open - frame.jpg",
             hotspots: [
-              { label: "Next -> 1-op.mp4", left: 74.7, top: 70.4, width: 16.0, height: 11.3, nextNode: 1, showLastSeconds: 2 },
+              { label: "Next -> 1-op.mp4", left: 74.7, top: 70.4, width: 16.0, height: 11.3, nextNode: 1, showLastSeconds: 3 },
             ],
           },
           {
@@ -83,8 +83,8 @@ const DRAMAS = [
             src: "videos/love-letter-1/1-op.mp4",
             poster: "videos/love-letter-1/1-op - frame.jpg",
             hotspots: [
-              { label: "Option 1 -> 1-good.mp4", left: 64.9, top: 70.2, width: 19.5, height: 16.2, nextNode: 2, showLastSeconds: 2 },
-              { label: "Option 2 -> 1-fail.mp4", left: 14.3, top: 70.2, width: 19.5, height: 16.2, nextNode: 3, showLastSeconds: 2 },
+              { label: "Option 1 -> 1-good.mp4", left: 64.9, top: 70.2, width: 19.5, height: 16.2, nextNode: 2, showLastSeconds: 3 },
+              { label: "Option 2 -> 1-fail.mp4", left: 14.3, top: 70.2, width: 19.5, height: 16.2, nextNode: 3, showLastSeconds: 3 },
             ],
           },
           {
@@ -92,7 +92,7 @@ const DRAMAS = [
             src: "videos/love-letter-1/1-good.mp4",
             poster: "videos/love-letter-1/1-next - frame.jpg",
             hotspots: [
-              { label: "Next -> 1-end.mp4", left: 74.6, top: 70.8, width: 16.2, height: 9.2, nextNode: 5, showLastSeconds: 2 },
+              { label: "Next -> 1-end.mp4", left: 74.6, top: 70.8, width: 16.2, height: 9.2, nextNode: 5, showLastSeconds: 3 },
             ],
           },
           {
@@ -100,7 +100,7 @@ const DRAMAS = [
             src: "videos/love-letter-1/1-fail.mp4",
             poster: "videos/love-letter-1/1-next - frame.jpg",
             hotspots: [
-              { label: "Retry -> 1-restart.mp4", left: 73.6, top: 70.8, width: 16.2, height: 9.2, nextNode: 4, showLastSeconds: 2 },
+              { label: "Retry -> 1-restart.mp4", left: 73.6, top: 70.8, width: 16.2, height: 9.2, nextNode: 4, showLastSeconds: 3 },
             ],
           },
           {
@@ -108,8 +108,8 @@ const DRAMAS = [
             src: "videos/love-letter-1/1-restart.mp4",
             poster: "videos/love-letter-1/1-op - frame.jpg",
             hotspots: [
-              { label: "Option 1 -> 1-good.mp4", left: 64.9, top: 70.2, width: 19.5, height: 16.2, nextNode: 2, showLastSeconds: 2 },
-              { label: "Option 2 -> 1-fail.mp4", left: 14.3, top: 70.2, width: 19.5, height: 16.2, nextNode: 3, showLastSeconds: 2 },
+              { label: "Option 1 -> 1-good.mp4", left: 64.9, top: 70.2, width: 19.5, height: 16.2, nextNode: 2, showLastSeconds: 3 },
+              { label: "Option 2 -> 1-fail.mp4", left: 14.3, top: 70.2, width: 19.5, height: 16.2, nextNode: 3, showLastSeconds: 3 },
             ],
           },
           {
@@ -117,14 +117,14 @@ const DRAMAS = [
             src: "videos/love-letter-1/1-end.mp4",
             poster: "videos/love-letter-1/1-end - frame.jpg",
             hotspots: [
-              { label: "Replay -> 1-open.mp4", left: 75.0, top: 80.8, width: 25.0, height: 19.2, nextNode: 0, showLastSeconds: 2 },
+              { label: "Replay -> 1-open.mp4", left: 75.0, top: 80.8, width: 25.0, height: 19.2, nextNode: 0, showLastSeconds: 3 },
             ],
           },
         ],
       },
       {
         id: "love-letter-2",
-        thumb: "assets/hero-1.jpg",
+        thumb: "videos/love-letter-2/1-open - frame.jpg",
         zh: {
           title: "下集",
           desc: "數年之後努力創業衣錦還鄉的阿智突然接到久未聯絡的小安邀約聚舊，觸動了阿智塵封已久的回憶……",
@@ -140,8 +140,8 @@ const DRAMAS = [
             src: "videos/love-letter-2/1-open.mp4",
             poster: "videos/love-letter-2/1-open - frame.jpg",
             hotspots: [
-              { label: "Option 1 -> 1-good.mp4", left: 64.9, top: 70.2, width: 19.5, height: 16.2, nextNode: 3, showLastSeconds: 2 },
-              { label: "Option 2 -> 1-fail.mp4", left: 14.3, top: 70.2, width: 19.5, height: 16.2, nextNode: 1, showLastSeconds: 2 },
+              { label: "Option 1 -> 1-good.mp4", left: 64.9, top: 70.2, width: 19.5, height: 16.2, nextNode: 3, showLastSeconds: 3 },
+              { label: "Option 2 -> 1-fail.mp4", left: 14.3, top: 70.2, width: 19.5, height: 16.2, nextNode: 1, showLastSeconds: 3 },
             ],
           },
           {
@@ -149,7 +149,7 @@ const DRAMAS = [
             src: "videos/love-letter-2/1-fail.mp4",
             poster: "videos/love-letter-2/1-op - frame.jpg",
             hotspots: [
-              { label: "Option 1 -> 1-restart.mp4", left: 73.9, top: 69.2, width: 14.5, height: 11.2, nextNode: 2, showLastSeconds: 2 },
+              { label: "Option 1 -> 1-restart.mp4", left: 73.9, top: 69.2, width: 14.5, height: 11.2, nextNode: 2, showLastSeconds: 3 },
             ],
           },
           {
@@ -157,8 +157,8 @@ const DRAMAS = [
             src: "videos/love-letter-2/1-restart.mp4",
             poster: "videos/love-letter-2/1-restart - frame.jpg",
             hotspots: [
-              { label: "Option 1 -> 1-good.mp4", left: 64.9, top: 70.2, width: 19.5, height: 16.2, nextNode: 3, showLastSeconds: 2 },
-              { label: "Option 2 -> 1-fail.mp4", left: 14.3, top: 70.2, width: 19.5, height: 16.2, nextNode: 1, showLastSeconds: 2 },
+              { label: "Option 1 -> 1-good.mp4", left: 64.9, top: 70.2, width: 19.5, height: 16.2, nextNode: 3, showLastSeconds: 3 },
+              { label: "Option 2 -> 1-fail.mp4", left: 14.3, top: 70.2, width: 19.5, height: 16.2, nextNode: 1, showLastSeconds: 3 },
             ],
           },
           {
@@ -166,7 +166,7 @@ const DRAMAS = [
             src: "videos/love-letter-2/1-good.mp4",
             poster: "videos/love-letter-2/1-op - frame.jpg",
             hotspots: [
-              { label: "Good -> 1-next.mp4", left: 73.6, top: 70.8, width: 16.2, height: 9.2, nextNode: 4, showLastSeconds: 2 },
+              { label: "Good -> 1-next.mp4", left: 73.6, top: 70.8, width: 16.2, height: 9.2, nextNode: 4, showLastSeconds: 3 },
             ],
           },
           {
@@ -174,7 +174,7 @@ const DRAMAS = [
             src: "videos/love-letter-2/1-next.mp4",
             poster: "videos/love-letter-2/1-next - frame.jpg",
             hotspots: [
-              { label: "Next -> 1-end.mp4", left: 74.9, top: 69.2, width: 14.5, height: 11.2, nextNode: 5, showLastSeconds: 2 },
+              { label: "Next -> 1-end.mp4", left: 74.9, top: 69.2, width: 14.5, height: 11.2, nextNode: 5, showLastSeconds: 3 },
             ],
           },
           {
@@ -182,7 +182,7 @@ const DRAMAS = [
             src: "videos/love-letter-2/1-end.mp4",
             poster: "videos/love-letter-2/1-end - frame.jpg",
             hotspots: [
-              { label: "Replay -> 1-open.mp4", left: 75.0, top: 80.8, width: 25.0, height: 19.2, nextNode: 0, showLastSeconds: 2 },
+              { label: "Replay -> 1-open.mp4", left: 75.0, top: 80.8, width: 25.0, height: 19.2, nextNode: 0, showLastSeconds: 3 },
             ],
           },
         ],
