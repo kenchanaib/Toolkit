@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="780" viewBox="0 0 600 780">
+  <defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#090d16"/><stop offset="100%" stop-color="#312e81"/></linearGradient></defs>
+  <rect width="600" height="780" fill="url(#g)"/>
+  <text x="50%" y="48%" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="40" font-weight="700">滅世AI與百年定存</text>
+  <text x="50%" y="56%" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-family="sans-serif" font-size="24">Poster 3 (600x780)</text>
+</svg>

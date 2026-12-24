@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, interactive-widget=resizes-content">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#000000">
+  <title>互動劇目播放</title>
+  <link rel="stylesheet" href="player.css">
+</head>
+<body>
+  <div id="player-container">
+    <div id="video-stage">
+      <!-- 雙層原生 HTML5 Video（無縫切換、硬體解碼、不閃黑、不加速） -->
+      <video id="video-a" class="stage-video is-front" playsinline webkit-playsinline preload="auto"></video>
+      <video id="video-b" class="stage-video" playsinline webkit-playsinline preload="auto"></video>
+
+      <!-- 選項透明按鈕層（座標對應 1920x1080 百分比） -->
+      <div id="hotspots-layer" class="hotspots-layer"></div>
+
+      <!-- Start Page 封面覆蓋層（同頁切換，點按鈕立即全螢幕 + 有聲開播，不換頁退出全螢幕） -->
+      <div id="start-screen" class="start-screen">
+        <div class="start-scrim"></div>
+        <div class="start-content">
+          <div id="start-badge" class="start-badge">互動防騙短劇</div>
+          <h1 id="start-title" class="start-title">寄不出的情書</h1>
+          <p id="start-subtitle" class="start-subtitle">點擊下方按鈕即可全螢幕有聲開始體驗</p>
+          <button type="button" id="tap-to-start" class="start-play-btn">
+            <span class="start-play-icon">▶</span>
+            <span>開始體驗</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 緩衝中提示（僅在網路較慢時短暫顯示） -->
+      <div id="buffering-indicator" class="buffering-indicator" aria-hidden="true">
+        <div class="spinner"></div>
+      </div>
+
+      <!-- 返回主頁按鈕 -->
+      <button type="button" id="back-home-btn" class="back-home-btn">← 返回主頁</button>
+    </div>
+  </div>
+
+  <!-- 直向手機提示：顯示於下方黑邊區域，橫向自動隱藏 -->
+  <div id="rotate-hint">
+    <span class="rotate-icon">📱</span>
+    <span>請將手機橫向放置以達至最佳效果</span>
+  </div>
+
+  <!-- iPhone Safari 無法自動收合 URL bar 時才顯示的上滑提示層 -->
+  <div id="ios-swipe-overlay">
+    <div class="swipe-icon">↑</div>
+    <div class="swipe-text">向上滑動隱藏網址列</div>
+    <button id="ios-swipe-dismiss" type="button">略過</button>
+  </div>
+
+  <script src="player.js"></script>
+</body>
+</html>

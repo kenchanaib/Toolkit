@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="960" viewBox="0 0 1920 960">
+  <defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#4c1d95"/></linearGradient></defs>
+  <rect width="1920" height="960" fill="url(#g)"/>
+  <circle cx="1440" cy="340" r="300" fill="rgba(167,139,250,0.14)"/>
+  <text x="68%" y="48%" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-family="sans-serif" font-size="60" font-weight="700">滅世AI與百年定存 Hero</text>
+  <text x="68%" y="56%" text-anchor="middle" fill="rgba(255,255,255,0.55)" font-family="sans-serif" font-size="32">assets/hero-3.jpg (1920x960)</text>
+</svg>

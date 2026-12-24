@@ -1,0 +1,297 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  overscroll-behavior: none;
+}
+
+html.ios-browser,
+html.ios-browser body {
+  height: auto;
+  min-height: 160vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+#player-container {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #000;
+}
+
+/* 16:9 影片舞台（尺寸由 player.js 依 visualViewport 動態計算） */
+#video-stage {
+  position: relative;
+  background: #000;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.stage-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.stage-video.is-front {
+  opacity: 1;
+  z-index: 2;
+}
+
+/* 選項熱區按鈕層 */
+.hotspots-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.hotspot-btn {
+  position: absolute;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  padding: 0;
+}
+
+/* 加 ?debug=1 到網址可顯示所有透明按鈕位置方便校對 */
+body.debug-hotspots .hotspot-btn {
+  background: rgba(139, 92, 246, 0.28);
+  border: 2px dashed #c4b5fd;
+  color: #fff;
+  font-size: clamp(10px, 1.8cqw, 18px);
+  font-weight: 700;
+  text-shadow: 0 1px 4px #000;
+}
+
+/* ==================== Start Page 封面覆蓋層 ==================== */
+.start-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.25s ease;
+}
+
+.start-screen.is-hidden {
+  display: none;
+}
+
+.start-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(16, 10, 28, 0.45) 0%, rgba(0, 0, 0, 0.78) 100%);
+  backdrop-filter: blur(2px);
+}
+
+.start-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.8cqw;
+  padding: 0 6cqw;
+}
+
+.start-badge {
+  background: linear-gradient(135deg, #7c3aed, #5b21b6);
+  color: #fff;
+  font-size: clamp(10px, 1.5cqw, 16px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.5cqw 1.6cqw;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.45);
+}
+
+.start-title {
+  font-size: clamp(20px, 5.4cqw, 62px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.75);
+}
+
+.start-subtitle {
+  font-size: clamp(10px, 1.8cqw, 20px);
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
+}
+
+.start-play-btn {
+  margin-top: 1.2cqw;
+  border: none;
+  border-radius: 999px;
+  background: #fff;
+  color: #111;
+  font-size: clamp(12px, 2.2cqw, 24px);
+  font-weight: 800;
+  padding: 1.3cqw 3.8cqw;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1cqw;
+  cursor: pointer;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+.start-play-btn:hover {
+  background: #f3f0ff;
+  transform: scale(1.04);
+}
+
+.start-play-btn:active {
+  transform: scale(0.96);
+}
+
+.start-play-icon {
+  font-size: 0.9em;
+}
+
+/* 返回主頁按鈕 */
+.back-home-btn {
+  position: absolute;
+  top: 2.2cqw;
+  left: 2.2cqw;
+  z-index: 25;
+  padding: 0.8cqw 1.8cqw;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(0, 0, 0, 0.52);
+  color: #fff;
+  font-size: clamp(11px, 1.6cqw, 16px);
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background 0.15s ease;
+}
+
+.back-home-btn:hover {
+  background: rgba(0, 0, 0, 0.78);
+}
+
+/* 網路緩衝指示器 */
+.buffering-indicator {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+
+.buffering-indicator.is-visible {
+  display: flex;
+}
+
+.spinner {
+  width: clamp(28px, 4.5cqw, 46px);
+  height: clamp(28px, 4.5cqw, 46px);
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #fff;
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 直向手機提示（下方黑邊） */
+#rotate-hint {
+  position: fixed;
+  left: 50%;
+  bottom: max(10%, env(safe-area-inset-bottom) + 20px);
+  transform: translateX(-50%);
+  z-index: 998;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-size: 14px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+#rotate-hint .rotate-icon {
+  display: inline-block;
+  font-size: 18px;
+  animation: rotatePulse 1.8s ease-in-out infinite;
+}
+
+@keyframes rotatePulse {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-90deg); }
+}
+
+/* iPhone Safari 無法自動收合 URL bar 時才顯示的上滑提示層 */
+#ios-swipe-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  text-align: center;
+  touch-action: pan-y;
+}
+
+#ios-swipe-overlay .swipe-icon {
+  font-size: 36px;
+  animation: swipeBounce 1.2s ease-in-out infinite;
+}
+
+#ios-swipe-overlay .swipe-text {
+  font-size: 16px;
+  padding: 0 24px;
+}
+
+#ios-swipe-dismiss {
+  margin-top: 8px;
+  padding: 6px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 13px;
+}
+
+@keyframes swipeBounce {
+  0%, 100% { transform: translateY(6px); opacity: 0.7; }
+  50% { transform: translateY(-8px); opacity: 1; }
+}

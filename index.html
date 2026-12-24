@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, interactive-widget=resizes-content">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#000000">
+  <title>香港金融管理局｜互動劇目主頁</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ==================== VIEW 1: HOME PAGE ==================== -->
+  <div id="home-view" class="home-view">
+    <header class="site-header" id="site-header">
+      <div class="header-spacer"></div>
+      <nav class="header-nav" aria-label="Primary Navigation">
+        <button type="button" class="nav-btn is-active" data-scroll-target="section-hero" data-i18n="navHome">主頁</button>
+        <button type="button" class="nav-btn" data-scroll-target="section-dramas" data-i18n="navDramas">劇目</button>
+        <button type="button" class="nav-btn" data-scroll-target="section-games" data-i18n="navGames">遊戲</button>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language Switcher">
+        <button type="button" class="lang-btn is-active" data-lang="zh">中</button>
+        <span class="lang-divider">|</span>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </header>
+
+    <main id="home-main" class="page-main">
+      <!-- Section 1: 主頁 Hero -->
+      <section id="section-hero" class="hero-section">
+        <img id="hero-bg" class="hero-bg" src="assets/hero-1.jpg" alt="Hero Banner">
+        <div class="hero-scrim"></div>
+        <div class="hero-content">
+          <h1 id="hero-title" class="hero-title">寄不出的情書</h1>
+          <div class="hero-rank-row">
+            <span class="hot-badge">
+              <span class="hot-badge-top">HOT</span>
+              <span id="hero-rank-num" class="hot-badge-num">1</span>
+            </span>
+            <span id="hero-rank-text" class="hero-rank-text">本週熱門推薦第一名</span>
+          </div>
+          <p id="hero-desc" class="hero-desc">
+            年輕的阿智因為收到偽冒銀行的短訊並交出了密碼，積蓄被全數掏空。他渾身濕透、神情茫然地走進那間熟悉的分行……
+          </p>
+          <div class="hero-actions">
+            <button type="button" id="hero-play-btn" class="btn-play">
+              <span class="play-triangle">▶</span>
+              <span data-i18n="btnPlay">播放</span>
+            </button>
+            <button type="button" id="hero-info-btn" class="btn-info" data-i18n="btnInfo">詳細資料</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 下方紫黑漸層區域：劇目 + 遊戲 + Footer -->
+      <div class="lower-sections">
+        <div class="lower-inner">
+          <section id="section-dramas" class="content-section dramas-section">
+            <h2 class="section-title" data-i18n="sectionDramas">熱門推薦</h2>
+            <div id="drama-grid" class="drama-grid"></div>
+          </section>
+
+          <section id="section-games" class="content-section games-section">
+            <h2 class="section-title" data-i18n="sectionGames">遊戲</h2>
+            <div id="games-grid" class="games-grid"></div>
+          </section>
+
+          <footer class="site-footer">
+            <img class="footer-logo" src="assets/hkma-logo.svg" alt="Hong Kong Monetary Authority 香港金融管理局">
+          </footer>
+        </div>
+      </div>
+    </main>
+
+    <!-- 劇目詳細資料全頁視圖（共用上方 Header，不換頁不彈網址列） -->
+    <section id="detail-view" class="detail-view" aria-hidden="true">
+      <div class="detail-hero">
+        <img id="detail-hero-bg" class="hero-bg" src="" alt="">
+        <div class="detail-hero-scrim"></div>
+        <button type="button" id="detail-close-btn" class="detail-close-btn" aria-label="Close">✕</button>
+        <div class="hero-content detail-hero-content">
+          <h1 id="detail-title" class="hero-title"></h1>
+          <div class="hero-rank-row">
+            <span class="hot-badge">
+              <span class="hot-badge-top">HOT</span>
+              <span id="detail-rank-num" class="hot-badge-num">1</span>
+            </span>
+            <span id="detail-rank-text" class="hero-rank-text"></span>
+          </div>
+          <p id="detail-desc" class="hero-desc"></p>
+          <div class="hero-actions">
+            <button type="button" id="detail-play-btn" class="btn-play">
+              <span class="play-triangle">▶</span>
+              <span data-i18n="btnPlay">播放</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-body">
+        <div class="detail-inner">
+          <div class="detail-episodes-header">
+            <h2 class="detail-episodes-title" data-i18n="sectionEpisodes">分集</h2>
+            <div class="detail-divider"></div>
+          </div>
+          <div id="detail-episodes-list" class="episodes-list"></div>
+          <footer class="site-footer detail-footer">
+            <img class="footer-logo" src="assets/hkma-logo.svg" alt="Hong Kong Monetary Authority 香港金融管理局">
+          </footer>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== VIEW 2: SPA 互動影片播放器（同頁覆蓋，不換頁不彈網址列） ==================== -->
+  <div id="player-view" class="player-view" aria-hidden="true">
+    <div id="video-stage" class="video-stage">
+      <video id="video-a" class="stage-video is-front" playsinline webkit-playsinline preload="auto"></video>
+      <video id="video-b" class="stage-video" playsinline webkit-playsinline preload="auto"></video>
+
+      <!-- 選項透明按鈕熱區層 -->
+      <div id="hotspots-layer" class="hotspots-layer"></div>
+
+      <!-- 若播放被阻擋時的備援點擊層 -->
+      <button type="button" id="player-resume-overlay" class="player-resume-overlay is-hidden" aria-label="Tap to play">
+        <span class="resume-play-circle">▶</span>
+      </button>
+
+      <!-- 緩衝指示器 -->
+      <div id="buffering-indicator" class="buffering-indicator" aria-hidden="true">
+        <div class="spinner"></div>
+      </div>
+
+      <!-- 返回主頁按鈕（同頁切回，不跳轉不彈網址列） -->
+      <button type="button" id="back-home-btn" class="back-home-btn" data-i18n="btnBackHome">← 返回主頁</button>
+    </div>
+
+    <!-- 播放器直向提示（下方黑邊） -->
+    <div id="rotate-hint" class="rotate-hint">
+      <span class="rotate-icon">📱</span>
+      <span data-i18n="rotateHint">請將手機橫向放置以達至最佳效果</span>
+    </div>
+
+    <!-- iPhone Safari 橫向未能自動收合網址列時才顯示的上滑提示 -->
+    <div id="ios-swipe-overlay" class="ios-swipe-overlay">
+      <div class="swipe-icon">↑</div>
+      <div class="swipe-text" data-i18n="iosSwipeText">向上滑動隱藏網址列</div>
+      <button id="ios-swipe-dismiss" type="button" data-i18n="btnDismiss">略過</button>
+    </div>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div id="toast-msg" class="toast-msg" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
